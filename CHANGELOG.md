@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0
+
+### Security
+
+- **dnspython minimum raised to 2.9.2.** The old floor (`>=2.6`) still allowed
+  dnspython releases with known denial-of-service bugs in DNS wire parsing
+  (GHSA-45c3-73f7-pv4m, fixed in 2.9.0; GHSA-vvf4-9x63-8xvv, fixed in 2.9.2).
+  spftrace parses answers from DNS servers chosen by whoever controls the
+  domain being checked, so these were reachable by an attacker.
+
+### Changed
+
+- **Python 3.11 or later is now required.** dnspython 2.9.x does not support
+  Python 3.10, so on 3.10 pip would have installed a vulnerable 2.8.0.
+  Python 3.10 reached end of life in October 2026.
+- CI now tests Python 3.11 to 3.15.
+- CI hardening: workflow actions are pinned to commit SHAs, the default
+  `GITHUB_TOKEN` is read-only, and Dependabot keeps actions and pip
+  dependencies current.
+
 ## 0.3.0
 
 ### Added
